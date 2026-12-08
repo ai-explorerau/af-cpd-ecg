@@ -243,7 +243,7 @@ function render(){ const f=flat[idx()]||flat[0]; const {L,s}=f; state.visited[s.
   const grid=h('div',{class:'sgrid'},art); if(state.reviewer) grid.appendChild(reviewer(s)); m.appendChild(grid);
   document.title=`${s.id} ${s.title} – Part 1 review build`; }
 
-window.P1Embed = function(host, ref, item){ if(ref.startsWith('strip:')){ host.appendChild(ecgExplore({strip:ref.slice(6),annotate:false})); return; } const [sid,bi]=ref.split(':'); const scr=flat.map(f=>f.s).find(x=>x.id===sid); if(!scr){ host.textContent='Not found: '+ref; return; } let b=scr.blocks[+bi||0]; if(item!=null && b.items){ b=Object.assign({},b,{items:[b.items[+item]]}); } const node=R[b.k](b,scr); host.appendChild(node); };
+window.P1Embed = function(host, ref, item, view){ if(ref.startsWith('strip:')){ host.appendChild(ecgExplore({strip:ref.slice(6),annotate:false,explore:!view,allowAnnotate:!view})); return; } const [sid,bi]=ref.split(':'); const scr=flat.map(f=>f.s).find(x=>x.id===sid); if(!scr){ host.textContent='Not found: '+ref; return; } let b=scr.blocks[+bi||0]; if(item!=null && b.items){ b=Object.assign({},b,{items:[b.items[+item]]}); } const node=R[b.k](b,scr); host.appendChild(node); };
 document.addEventListener('DOMContentLoaded',()=>{
   if(!$('#revtoggle')) return;
   $('#revtoggle').onclick=()=>{ state.reviewer=!state.reviewer; save(); render(); };
